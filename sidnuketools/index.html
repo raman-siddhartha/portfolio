@@ -1,0 +1,305 @@
+<!doctype html>
+<title>Sid Nuke Tools</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#0f1115;
+    --surface:#171a21;
+    --surface-2:#1d212a;
+    --border:#2a2e38;
+    --text:#e9ebf0;
+    --muted:#9aa2b1;
+    --muted-2:#6c7384;
+    --match:#5fb568;
+    --edge:#4f8fe0;
+    --accent:#e0954f;
+    --code-bg:#0c0e12;
+    --shadow: 0 1px 0 rgba(0,0,0,.4);
+  }
+  :root[data-theme="light"]{
+    --bg:#f7f6f3;
+    --surface:#ffffff;
+    --surface-2:#f0eee9;
+    --border:#e1ded6;
+    --text:#22252b;
+    --muted:#5b6270;
+    --muted-2:#848c99;
+    --match:#2f7d3a;
+    --edge:#2f5fa8;
+    --accent:#b5651d;
+    --code-bg:#eeece6;
+    --shadow: 0 1px 0 rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f7f6f3;
+      --surface:#ffffff;
+      --surface-2:#f0eee9;
+      --border:#e1ded6;
+      --text:#22252b;
+      --muted:#5b6270;
+      --muted-2:#848c99;
+      --match:#2f7d3a;
+      --edge:#2f5fa8;
+      --accent:#b5651d;
+      --code-bg:#eeece6;
+      --shadow: 0 1px 0 rgba(0,0,0,.06);
+    }
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 400px at 15% -10%, color-mix(in srgb, var(--match) 14%, transparent), transparent),
+      radial-gradient(900px 400px at 100% 0%, color-mix(in srgb, var(--edge) 14%, transparent), transparent),
+      var(--bg);
+    color:var(--text);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:15.5px;
+    line-height:1.65;
+  }
+  code{ font-family:"IBM Plex Mono",ui-monospace,monospace; }
+  a{ color:var(--edge); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--edge); outline-offset:2px; }
+
+  .wrap{ max-width:980px; margin:0 auto; padding:0 20px; }
+
+  header.hero{ padding-block:72px 40px; }
+  .eyebrow{
+    font-family:"IBM Plex Mono";
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted-2);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:5px 12px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:var(--surface);
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{ width:6px;height:6px;border-radius:50%; background:linear-gradient(135deg,var(--match),var(--edge)); }
+  h1.title{
+    font-size:clamp(34px,6vw,54px);
+    line-height:1.05;
+    margin:0 0 18px;
+    font-weight:700;
+    text-wrap:balance;
+    background:linear-gradient(135deg, var(--text) 40%, var(--edge));
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .tagline{ max-width:62ch; color:var(--muted); font-size:17.5px; margin:0 0 10px; }
+  .vibe-note{
+    display:inline-flex; align-items:center; gap:7px;
+    font-family:"IBM Plex Mono"; font-size:12.5px; color:var(--muted-2);
+    margin-bottom:28px;
+  }
+  .vibe-note .spark{ color:var(--accent); }
+  .hero-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+  .btn{
+    font-family:"IBM Plex Mono"; font-size:13px;
+    padding:10px 18px; border-radius:8px;
+    border:1px solid var(--border); background:var(--surface);
+    color:var(--text); box-shadow:var(--shadow);
+  }
+  .btn:hover{ text-decoration:none; border-color:var(--edge); }
+  .btn.primary{ background:linear-gradient(135deg,var(--match),var(--edge)); color:#0c0e12; border:none; font-weight:600; }
+
+  .pill-row{ display:flex; gap:10px; margin-top:34px; flex-wrap:wrap; }
+  .pill{
+    font-family:"IBM Plex Mono"; font-size:12px;
+    padding:7px 13px; border-radius:999px;
+    border:1px solid var(--border); background:var(--surface);
+    color:var(--muted);
+  }
+  .pill .sw{ display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:7px; vertical-align:middle; }
+  .pill.m .sw{ background:var(--match); }
+  .pill.e .sw{ background:var(--edge); }
+
+  main{ padding-block:20px 90px; }
+  section{ margin-bottom:64px; }
+  section .kicker{
+    font-family:"IBM Plex Mono"; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--muted-2); margin-bottom:8px;
+  }
+  section h2{ font-size:26px; margin:0 0 10px; }
+  section > p.lede{ color:var(--muted); max-width:66ch; margin:0 0 28px; }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .tool{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .tool::before{
+    content:""; position:absolute; inset:0 0 auto 0; height:3px;
+  }
+  .tool.m::before{ background:var(--match); }
+  .tool.e::before{ background:var(--edge); }
+  .tool h3{ font-family:"IBM Plex Mono"; font-size:15px; margin:4px 0 10px; }
+  .tool p{ margin:0; font-size:13.8px; color:var(--muted); }
+
+  .flow{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    padding:22px; margin-bottom:28px;
+  }
+  .flow .node{
+    font-family:"IBM Plex Mono"; font-size:13px;
+    border:1px solid var(--border); border-radius:8px;
+    padding:8px 14px; background:var(--surface-2); white-space:nowrap;
+  }
+  .flow .arrow{ color:var(--muted-2); font-size:16px; }
+
+  .control-list{ columns:2; column-gap:28px; margin:0; padding:0; list-style:none; }
+  .control-list li{
+    break-inside:avoid; margin-bottom:12px; font-size:14px;
+    padding-left:16px; position:relative; color:var(--muted);
+  }
+  .control-list li::before{ content:"›"; position:absolute; left:0; color:var(--edge); }
+  .control-list strong{ color:var(--text); }
+  @media (max-width:640px){ .control-list{ columns:1; } }
+
+  .note{
+    border:1px solid var(--border); border-left:3px solid var(--accent);
+    background:var(--surface); border-radius:0 10px 10px 0;
+    padding:14px 18px; font-size:14px; margin-top:8px;
+  }
+  .note strong{ color:var(--accent); }
+
+  .install-steps{ list-style:none; margin:0; padding:0; counter-reset:s; }
+  .install-steps li{
+    counter-increment:s; position:relative; padding-left:40px; margin-bottom:16px; font-size:14.5px;
+  }
+  .install-steps li::before{
+    content:counter(s); position:absolute; left:0; top:-2px;
+    width:26px; height:26px; border-radius:50%;
+    background:linear-gradient(135deg,var(--match),var(--edge)); color:#0c0e12;
+    display:flex; align-items:center; justify-content:center;
+    font-family:"IBM Plex Mono"; font-size:12px; font-weight:700;
+  }
+  code.inline{ background:var(--code-bg); border:1px solid var(--border); border-radius:4px; padding:1px 6px; font-size:.9em; }
+
+  footer{
+    border-top:1px solid var(--border);
+    padding-block:26px 50px;
+    color:var(--muted-2); font-size:13px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow"><span class="dot"></span> Nuke gizmo pack</span>
+    <h1 class="title">Sid Nuke Tools</h1>
+    <p class="tagline">Seven compositing nodes for Nuke: four colour-matching solvers (Neutralize, Match Black, Match White, Match Colour) and three edge-cleanup tools (Edge Extend, Alpha Edge, Light Wrap). Each one solves live off the actual Source/Target pixels instead of making you eyeball sliders.</p>
+    <div class="vibe-note"><span class="spark">✦</span> vibe-coded with Claude, then hand-tuned on real shots</div>
+    <div class="hero-actions">
+      <a class="btn primary" href="#install">Install it</a>
+      <a class="btn" href="#tools">See the tools</a>
+    </div>
+    <div class="pill-row">
+      <span class="pill m"><span class="sw"></span>Neutralize</span>
+      <span class="pill m"><span class="sw"></span>Match Black</span>
+      <span class="pill m"><span class="sw"></span>Match White</span>
+      <span class="pill m"><span class="sw"></span>Match Colour</span>
+      <span class="pill e"><span class="sw"></span>Edge Extend</span>
+      <span class="pill e"><span class="sw"></span>Alpha Edge</span>
+      <span class="pill e"><span class="sw"></span>Light Wrap</span>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="tools">
+      <div class="kicker">Match family</div>
+      <h2>Colour matching</h2>
+      <p class="lede">Every match node takes a Source (input 0), a Target (input 1), and an optional Mask (input 2) — then solves the correction from the pixels, live.</p>
+      <div class="flow">
+        <span class="node">Source</span><span class="arrow">→</span>
+        <span class="node">solve</span><span class="arrow">→</span>
+        <span class="node">Target</span><span class="arrow">→</span>
+        <span class="node">Corrected Output</span>
+      </div>
+      <div class="grid">
+        <div class="tool m">
+          <h3>Neutralize</h3>
+          <p>Matches Source's tonal bands to Target's band mean/stddev.</p>
+        </div>
+        <div class="tool m">
+          <h3>Match Black</h3>
+          <p>Two-point affine solve pinned at white, matching Source's dark point to Target's.</p>
+        </div>
+        <div class="tool m">
+          <h3>Match White</h3>
+          <p>Two-point affine solve pinned at black, matching Source's bright point to Target's.</p>
+        </div>
+        <div class="tool m">
+          <h3>Match Colour</h3>
+          <p>Per-channel quantile/histogram match of Source to Target.</p>
+        </div>
+      </div>
+      <div class="note"><strong>Preserve Saturation</strong> — on Neutralize and Match Colour, off by default. Turn it on and brightness/saturation-strength solve as two separate quantities, so the match stays correct even after Target's Saturation or Gamma got pushed around post-grade.</div>
+    </section>
+
+    <section>
+      <div class="kicker">Shared controls</div>
+      <h2>What's on every match node</h2>
+      <ul class="control-list">
+        <li><strong>Mode (Live/Locked)</strong> — Live re-samples on any input/knob change; Locked only updates on Set Reference.</li>
+        <li><strong>Analyze</strong> — re-runs the match now.</li>
+        <li><strong>Reference Frame + Set Reference</strong> — lock onto one frame of Target.</li>
+        <li><strong>Reset</strong> — clears the match back to neutral.</li>
+        <li><strong>Mask Applies To</strong> — Target / Source / Both, when a Mask is wired in.</li>
+        <li><strong>View Mask</strong> — swap Output to show the raw Mask for checking coverage.</li>
+        <li><strong>Clamp</strong> — per-channel Min/Max plus an All multiplier on the output.</li>
+        <li><strong>Range</strong> — shows the lowest/highest sampled values.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="kicker">Edge family</div>
+      <h2>Edge work</h2>
+      <p class="lede">All three take a Mask input and a Mix slider for masked/partial application.</p>
+      <div class="grid">
+        <div class="tool e">
+          <h3>Edge Extend</h3>
+          <p>Pulls clean colour over a rough alpha edge and suppresses dark/bright fringing. Four edge-sampling methods, plus an optional Roto Sample input to pull clean colour from a separate plate/roto.</p>
+        </div>
+        <div class="tool e">
+          <h3>Alpha Edge</h3>
+          <p>Alpha-only processor — grow/shrink, edge smoothing, contrast, and blur.</p>
+        </div>
+        <div class="tool e">
+          <h3>Light Wrap</h3>
+          <p>Wraps background light around a foreground edge, or composites FG over BG directly — intensity, depth, diffusion, and falloff all adjustable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="kicker">Setup</div>
+      <h2>Installation</h2>
+      <ol class="install-steps">
+        <li>Copy the folder's contents into your Nuke user directory (the one already on <code class="inline">NUKE_PATH</code>, usually <code class="inline">~/.nuke</code>), or any folder you add to <code class="inline">NUKE_PATH</code>.</li>
+        <li>Already have a <code class="inline">menu.py</code> there? Merge in the four registration lines from this one instead of overwriting it.</li>
+        <li>Restart Nuke — <strong>Nodes &gt; Sid</strong> now lists all seven tools. No dependencies beyond Nuke's own Python.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Sid Nuke Tools — Nuke compositing node pack</span>
+    <span>vibe-coded with Claude · made by Sid</span>
+  </footer>
+</div>
